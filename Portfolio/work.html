@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - ณัฏฐกิตติ์ สุทธิเกษมคุณ | Cybersecurity Internship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #0a0c10;
+            --bg-card: #12151e;
+            --bg-card-hover: #181d29;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-bright: #d4af37;
+            --gold-primary: #dfb74a;
+            --gold-light: #f3e5ab;
+            --gold-dark: #997a15;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --gold-text-gradient: linear-gradient(135deg, #ffffff 20%, #dfb74a 70%, #ca9e33 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.03) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(10, 12, 16, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+            text-shadow: 0 0 8px rgba(223, 183, 74, 0.3);
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4.5rem;
+            scroll-margin-top: 6rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.6rem;
+            position: relative;
+            display: inline-block;
+            background: var(--gold-text-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+
+        /* Hero / Home Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 1rem 3rem 1rem;
+        }
+
+        .profile-frame {
+            position: relative;
+            padding: 5px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            margin-bottom: 1.8rem;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background-color: var(--bg-card);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 720px;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Target Badge */
+        .target-box {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-gold-bright);
+            color: var(--gold-light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-top: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Cards Style */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.12);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .meta-text {
+            font-size: 0.88rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Education List */
+        .edu-list {
+            list-style: none;
+            margin-bottom: 1.2rem;
+        }
+
+        .edu-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-secondary);
+        }
+
+        .edu-list li::before {
+            content: '•';
+            color: var(--gold-primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0.3rem;
+            top: -0.1rem;
+        }
+
+        .edu-list li strong {
+            color: var(--text-primary);
+        }
+
+        /* Skills Section Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 8px 25px -8px rgba(212, 175, 55, 0.15);
+        }
+
+        .skill-card h3 {
+            font-size: 1.15rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 0.5rem;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 0.45rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .badge:hover {
+            border-color: var(--gold-primary);
+            background-color: rgba(212, 175, 55, 0.08);
+        }
+
+        .percent {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.15);
+            padding: 0.1rem 0.45rem;
+            border-radius: 10px;
+        }
+
+        /* Certifications Grid & Image Styling */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .cert-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold-bright);
+            box-shadow: 0 12px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+
+        .cert-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .cert-img-wrapper {
+            width: 100%;
+            height: 230px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cert-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .cert-card:hover .cert-img {
+            transform: scale(1.03);
+        }
+
+        .cert-details {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-details strong {
+            color: var(--text-primary);
+        }
+
+        /* Project Multi-Image Style */
+        .project-img-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .project-img-grid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-img-grid img:hover {
+            transform: scale(1.02);
+            border-color: var(--border-gold-bright);
+        }
+
+        /* Buttons & External Links */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+            color: var(--gold-light);
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border: 1px solid var(--gold-primary);
+            margin-right: 0.6rem;
+            margin-top: 0.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-link:hover {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-info p {
+            margin-bottom: 0.6rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-gold);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Mobile Styles */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                font-size: 0.85rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .skills-grid, .cert-grid, .project-img-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">NATTHAKIT PORTFOLIO</div>
+            <ul class="nav-links">
+                <li><a href="#home">หน้าหลัก</a></li>
+                <li><a href="#about">เกี่ยวกับฉัน</a></li>
+                <li><a href="#skills">ทักษะ</a></li>
+                <li><a href="#projects">ผลงาน</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <li><a href="#certifications">ใบรับรองการอบรม</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- 1. หน้าหลัก (Home) -->
+        <section id="home" class="hero">
+            <div class="profile-frame">
+                <img src="img/Image.jpg" alt="ณัฏฐกิตติ์ สุทธิเกษมคุณ" class="profile-img">
+            </div>
+            <h1>ณัฏฐกิตติ์ สุทธิเกษมคุณ</h1>
+            <div class="hero-subtitle">Computer Science Student | Cybersecurity & Data Science Focus</div>
+            <p>นักศึกษาคณะเทคโนโลยีสารสนเทศและนวัตกรรม มีความมุ่งมั่นที่จะนำทักษะด้านโปรแกรมมิ่ง วิทยาการข้อมูล และความรู้ด้านความมั่นคงปลอดภัยไซเบอร์ ไปประยุกต์ใช้และพัฒนาต่อยอดในการปฏิบัติงานจริง</p>
+            
+            <div class="target-box">
+                🎯 Target Position: Cybersecurity Internship @ MFEC
+            </div>
+        </section>
+
+        <!-- 2. เกี่ยวกับฉัน (About Me) -->
+        <section id="about">
+            <h2 class="section-title">เกี่ยวกับฉัน (About Me)</h2>
+            <div class="card">
+                <h3>ประวัติการศึกษาและการสมัครฝึกงาน</h3>
+                
+                <p style="margin-bottom: 0.5rem;"><strong>ประวัติการศึกษา:</strong></p>
+                <ul class="edu-list">
+                    <li><strong>ประถมศึกษาปีที่ 1 - 6:</strong> โรงเรียนวัฒนศึกษา</li>
+                    <li><strong>มัธยมศึกษาปีที่ 1 - 3:</strong> โรงเรียนวัฒนศึกษา</li>
+                    <li><strong>มัธยมศึกษาปีที่ 4 - 6:</strong> โรงเรียนพานพิทยาคม</li>
+                    <li><strong>ปริญญาตรี (ปัจจุบัน, อายุ 21 ปี):</strong> มหาวิทยาลัยกรุงเทพ</li>
+                </ul>
+
+                <p><strong>คณะ:</strong> เทคโนโลยีสารสนเทศและนวัตกรรม</p>
+                <p><strong>สาขาวิชา:</strong> วิทยาการคอมพิวเตอร์ มุ่งเน้นวิทยาการข้อมูลและความมั่นคงปลอดภัยไซเบอร์ (Computer Science - Data Science & Cybersecurity)</p>
+                
+                <p class="meta-text" style="margin-top: 1rem;"><strong>เป้าหมายอาชีพ:</strong> มีความมุ่งมั่นในการเข้าฝึกงานตำแหน่ง Cybersecurity ที่ บริษัท MFEC เพื่อเรียนรู้การทำงานระดับมืออาชีพ ร่วมเฝ้าระวัง วิเคราะห์ และป้องกันภัยคุกคามทางไซเบอร์ขององค์กร</p>
+            </div>
+        </section>
+
+        <!-- 3. ทักษะทางเทคนิค (Technical & Soft Skills) -->
+        <section id="skills">
+            <h2 class="section-title">ทักษะและความเชี่ยวชาญ (Skills)</h2>
+            <div class="skills-grid">
+                
+                <!-- Programming -->
+                <div class="skill-card">
+                    <h3>Programming</h3>
+                    <div class="badge-container">
+                        <div class="badge">Python <span class="percent">85%</span></div>
+                        <div class="badge">JavaScript <span class="percent">80%</span></div>
+                        <div class="badge">C# <span class="percent">75%</span></div>
+                        <div class="badge">C++ <span class="percent">70%</span></div>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="skill-card">
+                    <h3>Web Development</h3>
+                    <div class="badge-container">
+                        <div class="badge">HTML5 <span class="percent">90%</span></div>
+                        <div class="badge">CSS3 <span class="percent">85%</span></div>
+                        <div class="badge">JavaScript <span class="percent">80%</span></div>
+                    </div>
+                </div>
+
+                <!-- Database & Data -->
+                <div class="skill-card">
+                    <h3>Database & Data</h3>
+                    <div class="badge-container">
+                        <div class="badge">MySQL <span class="percent">80%</span></div>
+                        <div class="badge">SQLite <span class="percent">75%</span></div>
+                        <div class="badge">Power BI <span class="percent">70%</span></div>
+                    </div>
+                </div>
+
+                <!-- AI & Data Science -->
+                <div class="skill-card">
+                    <h3>AI & Data Science</h3>
+                    <div class="badge-container">
+                        <div class="badge">Python <span class="percent">85%</span></div>
+                        <div class="badge">Data Prep <span class="percent">75%</span></div>
+                        <div class="badge">Model Training <span class="percent">70%</span></div>
+                        <div class="badge">Data Prediction <span class="percent">70%</span></div>
+                    </div>
+                </div>
+
+                <!-- Tools & Design -->
+                <div class="skill-card">
+                    <h3>Tools & Design</h3>
+                    <div class="badge-container">
+                        <div class="badge">VS Code <span class="percent">90%</span></div>
+                        <div class="badge">GitHub <span class="percent">85%</span></div>
+                        <div class="badge">Visual Studio <span class="percent">80%</span></div>
+                        <div class="badge">Figma <span class="percent">70%</span></div>
+                    </div>
+                </div>
+
+                <!-- IoT & Virtualization -->
+                <div class="skill-card">
+                    <h3>IoT & Virtualization</h3>
+                    <div class="badge-container">
+                        <div class="badge">ESP32 <span class="percent">80%</span></div>
+                        <div class="badge">Arduino <span class="percent">75%</span></div>
+                        <div class="badge">VMware <span class="percent">65%</span></div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="skill-card" style="grid-column: 1 / -1;">
+                    <h3>Soft Skills</h3>
+                    <div class="badge-container">
+                        <div class="badge">Self Learning <span class="percent">90%</span></div>
+                        <div class="badge">Problem Solving <span class="percent">85%</span></div>
+                        <div class="badge">Team Coordination <span class="percent">85%</span></div>
+                        <div class="badge">Adaptability <span class="percent">85%</span></div>
+                        <div class="badge">Communication <span class="percent">80%</span></div>
+                        <div class="badge">Time Management <span class="percent">80%</span></div>
+                        <div class="badge">Systematic Thinking <span class="percent">80%</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. ผลงาน (Projects) -->
+        <section id="projects">
+            <h2 class="section-title">ผลงาน (Projects)</h2>
+
+            <div class="card">
+                <h3>โครงงาน: ระบบติดตามตู้แช่วัคซีน/ยา SME (SME Vaccine & Cold Chain Monitoring System)</h3>
+                <p class="meta-text">เทคโนโลยีที่ใช้: ESP32, DS18B20, C++ (PlatformIO), MQTT (HiveMQ), FastAPI (Python), InfluxDB, Vanilla HTML/CSS/JS (Canvas 2D API), Wokwi Simulator</p>
+                
+                <p><strong>ที่มาและความสำคัญ:</strong> การเก็บรักษายาและวัคซีนในคลินิกหรือธุรกิจ SME ต้องควบคุมอุณหภูมิให้อยู่ในช่วงมาตรฐาน (ไม่เกิน 8°C) เพื่อป้องกันเวชภัณฑ์เสื่อมสภาพ ระบบนี้จึงถูกพัฒนาขึ้นเพื่อเฝ้าระวังอุณหภูมิแบบ Real-time และแจ้งเตือนความผิดปกติทันที แทนการใช้คนเดินจดบันทึก</p>
+                
+                <p style="margin-top: 0.5rem;"><strong>สถาปัตยกรรมและหลักการทำงานของระบบ:</strong></p>
+                <ul style="margin-left: 1.5rem; color: var(--text-secondary); margin-bottom: 0.8rem;">
+                    <li><strong>Hardware Layer:</strong> ใช้ ESP32 ร่วมกับเซ็นเซอร์ DS18B20 อ่านค่าอุณหภูมิทุกๆ 5 วินาที พร้อมเปิดสัญญาณไฟ LED (GPIO2) เมื่อเกิด Alert</li>
+                    <li><strong>Protocol & Communication:</strong> ส่งข้อมูล JSON ผ่าน MQTT TCP (Port 1883) และ MQTT over WebSocket WSS (Port 8884) ผ่าน HiveMQ Broker</li>
+                    <li><strong>Backend & Database:</strong> พัฒนา API Server ด้วย FastAPI (Python) เพื่อบันทึกข้อมูลเข้าสู่ Time-series Database (InfluxDB) ด้วย Line Protocol</li>
+                    <li><strong>Frontend & Dashboard:</strong> พัฒนา Web Dashboard แสดงผลกราฟอุณหภูมิแบบ Real-time โดยวาดเส้นกราฟผ่าน Canvas 2D API และมีระบบสรุปรายงานความเสถียรย้อนหลัง 24 ชั่วโมง (24h Stability Report)</li>
+                </ul>
+
+                <p><strong>การประยุกต์ใช้ AI ในการพัฒนา:</strong> นำ AI Tools (Claude Code, ChatGPT 5.5, Gemini Pro 3.1) มาช่วยออกแบบสถาปัตยกรรม เขียน Firmware C++, ออกแบบ API และเขียนลอจิกการวาดกราฟบน Canvas 2D</p>
+                
+                <div class="project-img-grid">
+                    <img src="img/1.jpg" alt="ภาพจำลองวงจร ESP32 และ DS18B20 บน Wokwi Simulator">
+                    <img src="img/2.jpg" alt="ภาพหน้าจอ Web Dashboard ควบคุมและติดตามอุณหภูมิ Real-time">
+                </div>
+                
+                <div>
+                    <a href="https://github.com/Chakkaphat0/CS423-ColdChain.git" target="_blank" rel="noopener" class="btn-link">View GitHub Repository</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. กิจกรรมและการมีส่วนร่วม (Activities) -->
+        <section id="activities">
+            <h2 class="section-title">กิจกรรมและการมีส่วนร่วม (Activities & Contributions)</h2>
+
+            <div class="card">
+                <h3>การแข่งขันด้านการเขียนโปรแกรมและเทคโนโลยี (Hackathon)</h3>
+                <p class="meta-text">บทบาท: Developer & Security Specialist</p>
+                <p>เข้าร่วมการแข่งขันพัฒนาซอฟต์แวร์ต้นแบบ ตรวจสอบความปลอดภัยของ API และการเชื่อมต่อฐานข้อมูลเบื้องต้น เพื่อป้องกันช่องโหว่ทางไซเบอร์ในตัว prototype</p>
+            </div>
+        </section>
+
+        <!-- 6. ใบรับรองและการอบรม (Certifications & Training) -->
+        <section id="certifications">
+            <h2 class="section-title">ใบรับรองและการอบรม (Certifications & Training)</h2>
+
+            <div class="cert-grid">
+                
+                <!-- Certificate 1: NCSA Foundation -->
+                <div class="cert-card">
+                    <div>
+                        <span class="cert-tag">NCSA e-Learning • 21 Hours</span>
+                        <h3>ด้านความมั่นคงปลอดภัยไซเบอร์ ระดับพื้นฐาน (Cybersecurity Foundation Course)</h3>
+                        <p class="meta-text">ผู้ออกใบรับรอง: สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช. / NCSA)</p>
+                        
+                        <div class="cert-img-wrapper">
+                            <img src="img/natthakit_1660702562_2_page-0001.jpg" alt="ใบรับรอง Cybersecurity Foundation Course" class="cert-img">
+                        </div>
+
+                        <div class="cert-details">
+                            <p><strong>รายละเอียด:</strong> สำเร็จการอบรมหลักสูตรความมั่นคงปลอดภัยไซเบอร์ระดับพื้นฐาน ผ่านระบบ e-Learning รวม 21 ชั่วโมง[cite: 4]</p>
+                            <p><strong>ปีที่ได้รับ:</strong> พ.ศ. 2567[cite: 4]</p>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="img/natthakit_1660702562_2_page-0001.jpg" target="_blank" rel="noopener" class="btn-link">ดูใบรับรองขนาดเต็ม</a>
+                    </div>
+                </div>
+
+                <!-- Certificate 2: NCSA Professional -->
+                <div class="cert-card">
+                    <div>
+                        <span class="cert-tag">NCSA e-Learning • 20 Hours</span>
+                        <h3>ด้านความมั่นคงปลอดภัยไซเบอร์ ระดับผู้เชี่ยวชาญ (Cybersecurity Professional Course)</h3>
+                        <p class="meta-text">ผู้ออกใบรับรอง: สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช. / NCSA)</p>
+                        
+                        <div class="cert-img-wrapper">
+                            <img src="img/natthakit_1660702562_1_page-0001.jpg" alt="ใบรับรอง Cybersecurity Professional Course" class="cert-img">
+                        </div>
+
+                        <div class="cert-details">
+                            <p><strong>รายละเอียด:</strong> สำเร็จการอบรมหลักสูตรความมั่นคงปลอดภัยไซเบอร์ระดับผู้เชี่ยวชาญ ยกระดับทักษะการวิเคราะห์และป้องกันภัยคุกคาม รวม 20 ชั่วโมง[cite: 4]</p>
+                            <p><strong>ปีที่ได้รับ:</strong> พ.ศ. 2567[cite: 4]</p>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="img/natthakit_1660702562_1_page-0001.jpg" target="_blank" rel="noopener" class="btn-link">ดูใบรับรองขนาดเต็ม</a>
+                    </div>
+                </div>
+
+                <!-- Certificate 3: TDGA Basic Cybersecurity -->
+                <div class="cert-card">
+                    <div>
+                        <span class="cert-tag">TDGA & DGA • 1.5 Hours</span>
+                        <h3>Basic Cybersecurity Series (หลักสูตรพัฒนาทักษะด้านความมั่นคงปลอดภัยทางไซเบอร์เบื้องต้น)</h3>
+                        <p class="meta-text">ผู้ออกใบรับรอง: สถาบันพัฒนาบุคลากรภาครัฐด้านดิจิทัล (TDGA) ร่วมกับ สพร. (DGA)</p>
+                        
+                        <div class="cert-img-wrapper">
+                            <img src="img/natthakit_1660702562_3_page-0001.jpg" alt="ใบรับรอง Basic Cybersecurity Series" class="cert-img">
+                        </div>
+
+                        <div class="cert-details">
+                            <p><strong>รายละเอียด:</strong> ผ่านการอบรมบทเรียนการพัฒนาทักษะความมั่นคงปลอดภัยทางไซเบอร์เบื้องต้น สำหรับแนวปฏิบัติในหน่วยงานและองค์กรดิจิทัล[cite: 4]</p>
+                            <p><strong>วันที่ได้รับ:</strong> 7 พฤศจิกายน พ.ศ. 2567[cite: 4]</p>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="img/natthakit_1660702562_3_page-0001.jpg" target="_blank" rel="noopener" class="btn-link">ดูใบรับรองขนาดเต็ม</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. ประสบการณ์การทำงาน (Work Experience) -->
+        <section id="experience">
+            <h2 class="section-title">ประสบการณ์การทำงาน (Work Experience)</h2>
+            <div class="card">
+                <h3>นักศึกษาเตรียมความพร้อมฝึกงานด้าน IT & Cybersecurity</h3>
+                <p class="meta-text">เป้าหมาย: ฝึกงานตำแหน่ง Cybersecurity ที่บริษัท MFEC</p>
+                <p>ศึกษาและค้นคว้าความรู้เพิ่มเติมด้าน Network Security, Vulnerability Assessment, Security Controls และ Log Analysis เพื่อเตรียมความพร้อมในการปฏิบัติงานจริง</p>
+            </div>
+        </section>
+
+        <!-- 8. ติดต่อ & โซเชียลมีเดีย (Contact & Social Links) -->
+        <section id="contact">
+            <h2 class="section-title">ติดต่อ (Contact)</h2>
+            <div class="card contact-info">
+                <p><strong>ชื่อ-นามสกุล:</strong> ณัฏฐกิตติ์ สุทธิเกษมคุณ</p>
+                <p><strong>Email:</strong> natthakit.dmk@gmail.com</p>
+                <p><strong>เบอร์โทรศัพท์:</strong> 080-052-9784</p>
+                
+                <div class="social-links">
+                    <a href="https://github.com/natthakit-sutt" target="_blank" rel="noopener" class="btn-link">GitHub Profile</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Natthakit Suttikasemkun. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
